@@ -14,34 +14,27 @@ const sections = await Promise.all(
 );
 
 const description = 'Engineering projects and short essays by Alan Huy Bui.';
-const formatDate = new Intl.DateTimeFormat('en', {
-  month: 'short',
-  year: 'numeric',
-  timeZone: 'UTC',
-});
 ---
 <Site description={description}>
-  <div class="intro">
-    <h1>Alan Huy Bui</h1>
-    <p>Engineering projects and short essays.</p>
-  </div>
+  <div class="entry home">
+    <div class="prose">
+      <div class="article-header">
+        <h1>Alan Huy Bui</h1>
+      </div>
+      <p>I build engineering projects and write short essays.</p>
 
-  {sections.map(({ key, title, entries }) => (
-    <section class="entry-section" id={key} aria-labelledby={`${key}-heading`}>
-      <h2 id={`${key}-heading`}>{title}</h2>
-      {entries.length ? (
-        <ul class="entry-list">
-          {entries.map(({ id, data }) => (
-            <li>
-              <div class="entry-heading">
-                <h3><a href={`/${key}/${id}/`}>{data.title}</a></h3>
-                <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate.format(data.date)}</time>
-              </div>
-              <p>{data.description}</p>
-            </li>
-          ))}
-        </ul>
-      ) : <p>Nothing published yet.</p>}
-    </section>
-  ))}
+      {sections.map(({ key, title, entries }) => (
+        <section class="entry-section" id={key} aria-labelledby={`${key}-heading`}>
+          <h2 id={`${key}-heading`}>{title}</h2>
+          {entries.length ? (
+            <ul>
+              {entries.map(({ id, data }) => (
+                <li><a href={`/${key}/${id}/`}>{data.title}</a></li>
+              ))}
+            </ul>
+          ) : <p>Nothing published yet.</p>}
+        </section>
+      ))}
+    </div>
+  </div>
 </Site>

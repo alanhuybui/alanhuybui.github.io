@@ -1,13 +1,8 @@
 :root {
-  color-scheme: light;
-  --paper: #fcfbf8;
-  --ink: #23221f;
-  --muted: #59564f;
-  --accent: #904628;
-  --rule: #ded8cf;
+  color-scheme: dark;
+  background: #000;
+  color: #fff;
   font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
-  background: var(--paper);
-  color: var(--ink);
   line-height: 1.65;
 }
 
@@ -26,11 +21,11 @@ a {
 }
 
 a:hover {
-  color: var(--accent);
+  text-decoration-thickness: 2px;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid currentColor;
   outline-offset: 4px;
 }
 
@@ -62,7 +57,6 @@ nav {
 }
 
 nav a {
-  color: var(--muted);
   text-decoration: none;
 }
 
@@ -96,63 +90,7 @@ p {
   overflow-wrap: break-word;
 }
 
-main > .intro, main > .entry-section {
-  max-width: 42rem;
-  margin-inline: auto;
-}
-
-.intro {
-  padding-block: clamp(3.75rem, 11vw, 7rem) clamp(3rem, 8vw, 5rem);
-}
-
-.intro p {
-  max-width: 46ch;
-  margin-top: 1.1rem;
-  color: var(--muted);
-  font-size: clamp(1.05rem, 2.8vw, 1.25rem);
-}
-
-.entry-section {
-  scroll-margin-top: 1.5rem;
-  padding-block: 1.5rem 2.75rem;
-  border-top: 1px solid var(--rule);
-}
-
-.entry-section > p, .entry-list {
-  margin-top: 1.25rem;
-}
-
-.entry-section > p, .entry-list p {
-  color: var(--muted);
-}
-
-.entry-list {
-  list-style: none;
-  margin-bottom: 0;
-  padding: 0;
-}
-
-.entry-list li + li {
-  margin-top: 1.25rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
-}
-
-.entry-heading {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 0.25rem 1rem;
-  margin-bottom: 0.35rem;
-}
-
-.entry-heading a, .prose a {
-  color: var(--accent);
-}
-
 time {
-  color: var(--muted);
   font-size: 0.875rem;
 }
 
@@ -173,7 +111,6 @@ time {
 }
 
 .article-header p {
-  color: var(--muted);
   font-size: 0.9375rem;
 }
 
@@ -206,4 +143,30 @@ time {
   overflow-x: auto;
   padding: 1rem;
   border-radius: 0.25rem;
+}
+
+.home .prose {
+  margin-top: 0;
+}
+
+.home .article-header {
+  text-align: start;
+}
+
+.home .article-header h1 {
+  margin: 0;
+}
+
+.entry-section {
+  scroll-margin-top: 1.5rem;
+  padding-top: 0.5rem;
+}
+
+.entry-section ul,
+.entry-section p {
+  margin: 0.75rem 0 0;
+}
+
+.entry-section ul {
+  padding-inline-start: 1.4em;
 }
