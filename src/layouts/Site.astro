@@ -1,4 +1,5 @@
 ---
+import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/site.css';
 
 interface Props {
@@ -16,12 +17,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#faf8f4" />
+    <meta name="theme-color" content="#fcfbf8" />
     <link rel="canonical" href={canonical} />
     <title>{title ? `${title} | ${name}` : name}</title>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
     <div class="site">
       <header class="site-header">
         <a class="wordmark" href="/">{name}</a>
@@ -31,10 +31,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         </nav>
       </header>
       <main id="main" tabindex="-1"><slot /></main>
-      <footer class="site-footer">
-        <span>{name}</span>
-        <a href="https://github.com/alanhuybui">GitHub</a>
-      </footer>
     </div>
   </body>
 </html>

@@ -8,6 +8,6 @@ This site is an example of keeping a publishing workflow small. Astro turns Mark
 
 ## Design choices
 
-Project notes and essays live alongside the source code, so edits can be reviewed in a pull request. The published pages use system fonts and a shared stylesheet. There is no database or JavaScript needed to read them.
+Project notes and essays live alongside the source code, so edits can be reviewed in a pull request. The published pages use a self-hosted font and a shared stylesheet. There is no database or JavaScript needed to read them.
 
 [View the source on GitHub](https://github.com/alanhuybui/alanhuybui.github.io).

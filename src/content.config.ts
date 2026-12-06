@@ -6,6 +6,7 @@ const schema = z.object({
   title: z.string(),
   description: z.string(),
   date: z.coerce.date(),
+  author: z.string().trim().min(1).optional(),
   draft: z.boolean().default(false),
 });
 

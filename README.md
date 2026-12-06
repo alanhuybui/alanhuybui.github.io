@@ -24,7 +24,7 @@ draft: true
 Write the body here. Use level-two headings for sections.
 ```
 
-Entries appear newest first. A draft appears in local development and is omitted from the production homepage and generated article pages. Remove `draft: true` when the entry is ready. Draft files are visible in the source of a public repository, so keep private writing elsewhere.
+Entries appear newest first. The byline defaults to Alan Huy Bui. Add an `author` field to override it. A draft appears in local development and is omitted from the production homepage and generated article pages. Remove `draft: true` when the entry is ready. Draft files are visible in the source of a public repository, so keep private writing elsewhere.
 
 The site includes a project note about this website and a draft example essay. Review the display name and introductory copy in `src/layouts/Site.astro` and `src/pages/index.astro` before publishing.
 

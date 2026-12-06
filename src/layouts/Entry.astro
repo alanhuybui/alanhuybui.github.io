@@ -5,22 +5,18 @@ interface Props {
   title: string;
   description: string;
   date: Date;
-  draft: boolean;
-  section: 'projects' | 'essays';
+  author?: string;
 }
 
-const { title, description, date, draft, section } = Astro.props;
-const sectionTitle = section === 'projects' ? 'Projects' : 'Essays';
+const { title, description, date, author = 'Alan Huy Bui' } = Astro.props;
 const dateLabel = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' }).format(date);
 ---
 <Site {title} {description}>
   <article class="entry">
-    <a class="back-link" href={`/#${section}`}>← {sectionTitle}</a>
     <header class="article-header">
-      <h1>{title}</h1>
-      <p>{description}</p>
       <time datetime={date.toISOString().slice(0, 10)}>{dateLabel}</time>
-      {draft && <span class="draft-label"> · Draft</span>}
+      <h1>{title}</h1>
+      <p>By {author}</p>
     </header>
     <div class="prose"><slot /></div>
   </article>
