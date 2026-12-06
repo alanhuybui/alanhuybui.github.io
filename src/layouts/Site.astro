@@ -1,0 +1,40 @@
+---
+import '../styles/site.css';
+
+interface Props {
+  title?: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const name = 'Alan Huy Bui';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#faf8f4" />
+    <link rel="canonical" href={canonical} />
+    <title>{title ? `${title} | ${name}` : name}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="site">
+      <header class="site-header">
+        <a class="wordmark" href="/">{name}</a>
+        <nav aria-label="Main navigation">
+          <a href="/#projects">Projects</a>
+          <a href="/#essays">Essays</a>
+        </nav>
+      </header>
+      <main id="main" tabindex="-1"><slot /></main>
+      <footer class="site-footer">
+        <span>{name}</span>
+        <a href="https://github.com/alanhuybui">GitHub</a>
+      </footer>
+    </div>
+  </body>
+</html>

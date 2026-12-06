@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../layouts/Site.astro';
+
+const sections = await Promise.all(
+  (['projects', 'essays'] as const).map(async (key) => {
+    const entries = await getCollection(key, ({ data }) => import.meta.env.DEV || !data.draft);
+    return {
+      key,
+      title: key === 'projects' ? 'Projects' : 'Essays',
+      entries: entries.sort((a, b) => b.data.date.getTime() - a.data.date.getTime()),
+    };
+  }),
+);
+
+const description = 'Engineering projects and short essays by Alan Huy Bui.';
+const formatDate = new Intl.DateTimeFormat('en', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+---
+<Site description={description}>
+  <div class="intro">
+    <h1>Alan Huy Bui</h1>
+    <p>Engineering projects and short essays.</p>
+  </div>
+
+  {sections.map(({ key, title, entries }) => (
+    <section class="entry-section" id={key} aria-labelledby={`${key}-heading`}>
+      <h2 id={`${key}-heading`}>{title}</h2>
+      {entries.length ? (
+        <ul class="entry-list">
+          {entries.map(({ id, data }) => (
+            <li>
+              <div class="entry-heading">
+                <h3><a href={`/${key}/${id}/`}>{data.title}</a></h3>
+                <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate.format(data.date)}</time>
+              </div>
+              <p>{data.description}</p>
+            </li>
+          ))}
+        </ul>
+      ) : <p>Nothing published yet.</p>}
+    </section>
+  ))}
+</Site>
